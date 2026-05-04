@@ -1,8 +1,8 @@
-import { BookOpen, ChevronDown, FileCheck2, Home, Info, MessageCircle } from 'lucide-react'
+import { BookOpen, ChevronDown, FileCheck2, Home, Info, Lock, MessageCircle } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
-function Sidebar({ lessons, isCollapsed, progressPercent, onClose }) {
+function Sidebar({ lessons, isCollapsed, progressPercent, unlockedLesson, onClose }) {
   const { pathname } = useLocation()
   const [lessonsOpen, setLessonsOpen] = useState(pathname.startsWith('/lesson/'))
 
@@ -47,17 +47,27 @@ function Sidebar({ lessons, isCollapsed, progressPercent, onClose }) {
             </button>
             {lessonsOpen && (
               <ul className="sidebar-sublist">
-                {lessons.map((lesson) => (
-                  <li key={lesson.id}>
-                    <Link
-                      className={`sidebar-link sidebar-sublink ${pathname === `/lesson/${lesson.id}` ? 'active' : ''}`}
-                      to={`/lesson/${lesson.id}`}
-                      onClick={closeSidebar}
-                    >
-                      <span>{lesson.title}</span>
-                    </Link>
-                  </li>
-                ))}
+                {lessons.map((lesson) => {
+                  const isLocked = lesson.id > unlockedLesson
+                  return (
+                    <li key={lesson.id}>
+                      {isLocked ? (
+                        <button type="button" className="sidebar-link sidebar-sublink disabled-link" disabled>
+                          <Lock size={16} className="lock-icon" />
+                          <span>{lesson.title}</span>
+                        </button>
+                      ) : (
+                        <Link
+                          className={`sidebar-link sidebar-sublink ${pathname === `/lesson/${lesson.id}` ? 'active' : ''}`}
+                          to={`/lesson/${lesson.id}`}
+                          onClick={closeSidebar}
+                        >
+                          <span>{lesson.title}</span>
+                        </Link>
+                      )}
+                    </li>
+                  )
+                })}
               </ul>
             )}
           </li>

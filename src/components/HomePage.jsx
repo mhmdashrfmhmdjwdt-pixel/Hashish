@@ -1,3 +1,4 @@
+import { Lock } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 function HomePage({ lessons, totalLessons, unlockedLesson, progressPercent }) {
@@ -43,14 +44,27 @@ function HomePage({ lessons, totalLessons, unlockedLesson, progressPercent }) {
       <div className="card lessons-overview">
         <h2>ماذا ستتعلم في هذه الدورة؟</h2>
         <div className="lesson-cards">
-          {lessons.map((lesson) => (
-            <Link key={lesson.id} to={`/lesson/${lesson.id}`} className="lesson-card-link">
-              <article>
-                <h3>{`الدرس ${lesson.id}: ${lesson.title}`}</h3>
-                <p>{lesson.objectives[0]}</p>
-              </article>
-            </Link>
-          ))}
+          {lessons.map((lesson) => {
+            const isLocked = lesson.id > unlockedLesson
+            return isLocked ? (
+              <div key={lesson.id} className="lesson-card-locked">
+                <article>
+                  <div className="lesson-card-header">
+                    <h3>{`الدرس ${lesson.id}: ${lesson.title}`}</h3>
+                    <Lock size={20} className="lesson-lock-icon" />
+                  </div>
+                  <p>{lesson.objectives[0]}</p>
+                </article>
+              </div>
+            ) : (
+              <Link key={lesson.id} to={`/lesson/${lesson.id}`} className="lesson-card-link">
+                <article>
+                  <h3>{`الدرس ${lesson.id}: ${lesson.title}`}</h3>
+                  <p>{lesson.objectives[0]}</p>
+                </article>
+              </Link>
+            )
+          })}
         </div>
       </div>
     </section>
