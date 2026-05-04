@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  font-family: 'Cairo', 'Tajawal', Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.8;
+  font-weight: 400;
+  font-size: 16px;
+
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-soft: #F8FAFC;
+  --text: #475569;
+  --text-soft: #64748B;
+  --text-muted: #94A3B8;
+  --heading: #1E293B;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --primary-deep: #312E81;
+  --accent: #10B981;
+  --accent-muted: #065F46;
+  --media-backdrop: #F8FAFC;
+  --on-primary: #FFFFFF;
+
+  --nav-top: #FFFFFF;
+  --nav-mid: #FFFFFF;
+  --nav-bottom: #FFFFFF;
+  --nav-text: #0F172A;
+
+  --overlay-scrim: rgba(15, 23, 42, 0.16);
+  --overlay-strong: rgba(15, 23, 42, 0.28);
+
+  --hairline: 0 0 0 1px rgba(148, 163, 184, 0.16);
+  --shadow-sm: 0 10px 24px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 20px 45px rgba(15, 23, 42, 0.08);
+
+  --success-bg: #ECFDF5;
+  --success-text: #065F46;
+  --danger-bg: #FEE2E2;
+  --danger-text: #991B1B;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg) !important;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg) !important;
+  direction: rtl;
+  text-align: right;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
