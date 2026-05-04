@@ -50,14 +50,9 @@ function CourseLayout() {
     setShowLockModal(true)
   }
 
-  const handleModalNo = () => {
+  const handleModalHome = () => {
     setShowLockModal(false)
-    navigate(-1)
-  }
-
-  const handleModalYes = () => {
-    setShowLockModal(false)
-    navigate(lastBlockedPath)
+    navigate('/')
   }
 
   return (
@@ -133,9 +128,10 @@ function CourseLayout() {
         lessons={lessonsData.lessons}
         isCollapsed={sidebarCollapsed}
         progressPercent={progressPercent}
+        unlockedLesson={unlockedLesson}
         onClose={() => setSidebarCollapsed(true)}
       />
-      <LockModal open={showLockModal} onConfirm={handleModalYes} onCancel={handleModalNo} />
+      <LockModal open={showLockModal} onHome={handleModalHome} />
     </div>
   )
 }
